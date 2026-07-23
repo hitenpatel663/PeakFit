@@ -12,7 +12,7 @@ export function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden">
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
       <div className="absolute inset-0">
         <Image
           src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=2000&q=80"
@@ -44,7 +44,7 @@ export function Hero() {
         </>
       ) : null}
 
-      <Container className="relative flex min-h-[100svh] flex-col justify-center pb-36 pt-28">
+      <Container className="relative flex flex-1 flex-col justify-center py-28 sm:py-32">
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -79,27 +79,32 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.24 }}
-          className="mt-9 flex flex-wrap gap-4"
+          className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4"
         >
-          <Button href="/membership" size="lg">
+          <Button href="/membership" size="lg" className="w-full sm:w-auto">
             Start Your Journey
             <ArrowRight className="h-4 w-4" />
           </Button>
-          <Button href="/membership" variant="secondary" size="lg">
+          <Button
+            href="/membership"
+            variant="secondary"
+            size="lg"
+            className="w-full border-[var(--foreground)]/30 bg-[var(--background)]/55 backdrop-blur-sm hover:border-peak hover:text-peak sm:w-auto"
+          >
             Explore Membership
           </Button>
         </motion.div>
       </Container>
 
-      <div className="absolute inset-x-0 bottom-0 border-t border-[var(--card-border)] bg-[var(--nav)] backdrop-blur-xl">
+      <div className="relative z-10 mt-auto border-t border-[var(--card-border)] bg-[var(--nav)] backdrop-blur-xl">
         <Container>
-          <div className="grid grid-cols-2 gap-6 py-6 md:grid-cols-4 md:gap-4">
+          <div className="grid grid-cols-2 gap-4 py-5 md:grid-cols-4 md:gap-4 md:py-6">
             {stats.map((stat) => (
               <div key={stat.id} className="text-center md:text-left">
-                <p className="font-display text-3xl font-bold text-[var(--foreground)] sm:text-4xl">
+                <p className="font-display text-2xl font-bold text-[var(--foreground)] sm:text-3xl md:text-4xl">
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)] sm:text-xs">
                   {stat.label}
                 </p>
               </div>
